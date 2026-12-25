@@ -1,5 +1,5 @@
 <script>
-// Disegna i blocchi scritti da esporta_vue.py: ogni tipo ("k") ha il suo componente, il resto sono tag semplici ("t").
+// Disegna i blocchi dei contenuti: ogni tipo ("k") ha il suo componente, il resto sono tag semplici ("t").
 import { defineComponent, h } from 'vue'
 import { RouterLink } from 'vue-router'
 import Calcolo from './Calcolo.vue'

@@ -1,4 +1,4 @@
-/* Preso dalla guida da esporta_vue.py: non cambiare a mano. */
+/* Preso dalla guida: non cambiare a mano. */
 /* ARES, manuale da campo. Grigio freddo; il colore dice sempre qualcosa (giallo azzoppa, rosso uccide, stati). */
 :root{
   --pagina:#eef1f2; --piano:#fff; --fondo:#dfe4e7; --testo:#15191c; --mezzo:#3c474f; --riga:#c3cbd0;
@@ -18,7 +18,7 @@ h1,h2,h3,h4{font-family:var(--titoli);line-height:1.12;margin:0;font-weight:600;
 h1{font-size:clamp(2.3rem,1.6rem + 2vw,3.6rem);font-stretch:82%;font-weight:700}
 h2{font-size:1.75rem;font-stretch:85%;margin:0 0 .8rem}
 h3{font-size:1.22rem;margin:0 0 .3rem}
-p{margin:0 0 .9em;max-width:68ch;text-wrap:pretty}
+p{margin:0 0 .9em;max-width:68ch;text-wrap:pretty}.apre .frase{text-wrap:balance}
 a{color:var(--rimando);text-underline-offset:.2em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--rimando);outline-offset:3px}
