@@ -1,0 +1,1 @@
+<template><header class="inizio"><h1>Pagina non trovata</h1><p class="frase">Questo indirizzo non porta a niente. Usa la ricerca, oppure torna alla <RouterLink to="/">prima pagina</RouterLink>.</p></header></template>
