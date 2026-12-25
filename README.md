@@ -15,4 +15,4 @@ Serve Node 22 o più nuovo.
 
     npm run build
 
-Il sito pronto finisce in `docs`.
+Il sito pronto finisce in `dist`. Netlify lo rifà da solo a ogni modifica di `main`.
