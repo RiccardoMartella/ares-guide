@@ -355,3 +355,9 @@ h1,h2,h3,h4,dt,.guida,.guida *,.briciole,.stato,summary b,.riga b,.ricetta b,.or
 .sposta .tasto{min-width:2.9rem;min-height:2.7rem}.sposta .tasto:disabled{opacity:.35;cursor:default}
 .schiera.continua{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 4.5rem),#0003);mask-image:linear-gradient(90deg,#000 calc(100% - 4.5rem),#0003)}
 @media(max-width:700px){.schiera .scena{--pm:22px}}
+/* Come si gioca: sul telefono i tasti stanno sopra e la spiegazione sotto, le altre tabelle si stringono */
+h3.sotto{margin-top:1.8rem}
+@media(max-width:46rem){.tasti tbody th{hyphens:auto}.gioco th,.gioco td{padding-right:.6rem}.gioco{width:100%;font-size:.95rem}
+.chiavi,.chiavi tbody{display:block;width:100%}.chiavi thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.chiavi tbody tr{display:flex;flex-wrap:wrap;gap:.1rem .8rem;align-items:baseline;border-bottom:1px solid var(--riga);padding:.55rem 0}
+.chiavi tbody th,.chiavi tbody td{border:0;padding:0}.chiavi tbody td:last-child{flex:1 0 100%}.chiavi tbody td:nth-child(2):not(:last-child){color:var(--mezzo)}}
