@@ -1,6 +1,7 @@
 <script setup>
 import { reparti } from '@contenuto/indice.js'
 import inizio from '@contenuto/inizio.json'
+import InvitoMappa from './InvitoMappa.vue'
 import Immagine from './Immagine.vue'
 import Scena from './Scena.vue'
 import Schiera from './Schiera.vue'
@@ -11,6 +12,7 @@ import Segno from './Segno.vue'
     <figure class="grande"><Immagine :b="inizio.foto" /></figure>
     <div class="sotto"><h1>ARES</h1><p class="frase">{{ inizio.frase }}</p></div>
   </div>
+  <InvitoMappa />
   <section class="parte">
     <h2>Che cosa cerchi</h2>
     <div class="campi">

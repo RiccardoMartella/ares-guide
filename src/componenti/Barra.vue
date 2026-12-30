@@ -2,6 +2,7 @@
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { reparti, pagine } from '@contenuto/indice.js'
+import { PAGINA } from '../mappa.js'
 import Segno from './Segno.vue'
 import Cerca from './Cerca.vue'
 import Luce from './Luce.vue'
@@ -9,7 +10,7 @@ import Luce from './Luce.vue'
 const rotta = useRoute()
 const taglio = Math.ceil(reparti.length / 2)
 const meta = [reparti.slice(0, taglio), reparti.slice(taglio)]
-const qui = computed(() => rotta.path.replace(/^\//, '').replace(/\/$/, ''))
+const qui = computed(() => { const p = rotta.path.replace(/^\//, '').replace(/\/$/, ''); return p.startsWith(PAGINA) ? PAGINA : p })
 const reparto = computed(() => pagine[qui.value]?.reparto)
 
 // Ogni reparto resta come l'ha lasciato chi legge; quello della pagina aperta si apre da solo.

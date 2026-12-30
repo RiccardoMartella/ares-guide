@@ -3,6 +3,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch 
 import { useRoute, useRouter } from 'vue-router'
 import { reparti, pagine } from '@contenuto/indice.js'
 import Segno from './Segno.vue'
+import { PAGINA } from '../mappa.js'
 import { piatto } from '../piatto.js'
 
 const q = ref(''), aperta = ref(false), indice = shallowRef(null), campo = ref(null), scatola = ref(null)
@@ -20,7 +21,7 @@ const esiti = computed(() => {
   const trovate = indice.value.filter(o => parole.every(w => o.x.includes(w) || o.x.replace(/-/g, '').includes(w.replace(/-/g, ''))))
   const peso = o => o.t === s ? 0 : o.t.startsWith(s) ? 1 : o.t.includes(parole[0]) ? 2 : 3
   return trovate.map(o => [peso(o), o]).sort((a, b) => a[0] - b[0]).slice(0, 30).map(([, o]) => {
-    const id = pagine[o.p.split('#')[0]]?.reparto
+    const id = pagine[o.p.startsWith(PAGINA) ? PAGINA : o.p.split('#')[0]]?.reparto
     return { ...o, id, reparto: nomi[id] }
   })
 })

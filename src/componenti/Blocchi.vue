@@ -10,6 +10,7 @@ import Filtri from './Filtri.vue'
 import Foto from './Foto.vue'
 import Immagine from './Immagine.vue'
 import Insieme from './Insieme.vue'
+import Mappa from './Mappa.vue'
 import Piega from './Piega.vue'
 import Riga from './Riga.vue'
 import Righe from './Righe.vue'
@@ -18,7 +19,7 @@ import Schiera from './Schiera.vue'
 import Stato from './Stato.vue'
 import Tabella from './Tabella.vue'
 
-const TIPI = { calcolo: Calcolo, colpi: Colpi, fatti: Fatti, filtri: Filtri, foto: Foto, img: Immagine, piega: Piega, riga: Riga, scena: Scena, stato: Stato, tabella: Tabella }
+const TIPI = { calcolo: Calcolo, colpi: Colpi, fatti: Fatti, filtri: Filtri, foto: Foto, img: Immagine, mappa: Mappa, piega: Piega, riga: Riga, scena: Scena, stato: Stato, tabella: Tabella }
 const TAG = new Set('article b br dd div dl dt em figcaption figure h1 h2 h3 h4 header i kbd li ol p section small span strong table tbody td th thead time tr ul svg g path rect circle line text tspan symbol use polyline polygon ellipse defs button'.split(' '))
 export const verso = p => { const [a, q] = p.split('#'); return { path: '/' + a, hash: q ? '#' + q : '' } }
 

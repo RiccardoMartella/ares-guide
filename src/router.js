@@ -1,6 +1,7 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import { pagine, spostate } from '@contenuto/indice.js'
 import Pagina from './componenti/Pagina.vue'
+import { PAGINA } from './mappa.js'
 import { pronta } from './pronta.js'
 
 // Un indirizzo della guida vecchia ("mondo.html#meteo") porta alla pagina che oggi ha quella parte.
@@ -16,10 +17,12 @@ export default createRouter({
   routes: [{
     path: '/:p(.*)*', component: Pagina,
     beforeEnter: to => vecchio([].concat(to.params.p || []).join('/'), to.hash) ?? true,
-    props: r => { const p = [].concat(r.params.p || []).join('/') || 'inizio'; return { nome: pagine[p] || p === 'inizio' ? p : 'manca' } },
+    props: r => { const p = [].concat(r.params.p || []).join('/') || 'inizio'; return { nome: p.startsWith(PAGINA + '/') ? PAGINA : pagine[p] || p === 'inizio' ? p : 'manca' } },
   }],
   async scrollBehavior(to, da, prima) {
     if (to.path === da.path && to.hash === da.hash && !prima) return false
+    const mappa = r => r.path.startsWith('/' + PAGINA)
+    if (mappa(to) && mappa(da) && da.matched.length && !prima) return false      // sulla mappa cambia il punto, non la pagina
     await pronta(to.path)
     if (prima) return prima
     const el = to.hash && document.getElementById(decodeURIComponent(to.hash.slice(1)))

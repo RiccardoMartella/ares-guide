@@ -1,0 +1,114 @@
+/* La mappa interattiva: un foglio di rilievo con i metri scritti sopra. I segni dicono il tipo con la forma, il colore lo ripete. */
+:root{--m-terra:#e3e2d8;--m-argine:#cbcabd;--m-cemento:#cdd3d6;--m-strada:#a3abb0;--m-casa:#6d7980;--m-prato:#d2dccb;--m-bosco:#b3c6ab;--m-acqua:#a7c6d8;--m-tetto:rgba(60,71,79,.2);--m-segno:#fff;--m-deriva:#7a3d78}
+@media (prefers-color-scheme:dark){:root:not([data-luce=chiara]){--m-terra:#3b3d38;--m-argine:#4c4e46;--m-cemento:#4d565c;--m-strada:#5d676e;--m-casa:#8b979f;--m-prato:#37433a;--m-bosco:#2c3b30;--m-acqua:#2f4c5e;--m-tetto:rgba(244,246,247,.16);--m-segno:#181c1f;--m-deriva:#c48ac0}}
+:root[data-luce=scura]{--m-terra:#3b3d38;--m-argine:#4c4e46;--m-cemento:#4d565c;--m-strada:#5d676e;--m-casa:#8b979f;--m-prato:#37433a;--m-bosco:#2c3b30;--m-acqua:#2f4c5e;--m-tetto:rgba(244,246,247,.16);--m-segno:#181c1f;--m-deriva:#c48ac0}
+
+.posti{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem;margin:0 0 .9rem;border-bottom:1px solid var(--mezzo)}
+.posti a{display:grid;padding:.45rem 0 .4rem;margin-bottom:-1px;border-bottom:4px solid transparent;color:var(--testo);text-decoration:none;font:600 1.2rem/1.15 var(--titoli)}
+.posti a:hover{border-bottom-color:var(--riga)}.posti a[aria-current]{border-bottom-color:var(--testo)}
+.posti small{font:400 .86rem/1.2 var(--titoli);color:var(--mezzo)}
+
+.piano-mappa{display:grid;grid-template-columns:minmax(0,1fr) 21rem;grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"tipi tipi" "quadro accanto" "quadro elenco";gap:.8rem 1.6rem}
+.tipi{grid-area:tipi;display:flex;flex-wrap:wrap;gap:.4rem}
+.tipi button{display:inline-flex;align-items:center;gap:.45rem;min-height:2.45rem;padding:.2rem .7rem .2rem .4rem;font:1rem/1.1 var(--titoli);color:var(--testo);background:none;border:1px solid var(--riga);border-radius:2px;cursor:pointer;white-space:nowrap}
+.tipi button:hover{border-color:var(--mezzo)}
+.tipi button[aria-pressed=true]{background:var(--piano);border-color:var(--testo);box-shadow:inset 0 -3px 0 var(--testo)}
+.tipi b{font-weight:400;color:var(--mezzo);font-variant-numeric:tabular-nums}.tipi .segno-mappa{width:1.5rem;height:1.5rem}
+
+.segno-mappa{display:block;flex:none;width:1.6rem;height:1.6rem;overflow:visible}
+.segno-mappa .forma{fill:var(--testo);stroke:var(--m-segno);stroke-width:1.6;stroke-linejoin:round}
+.segno-mappa .disegno{fill:none;stroke:var(--m-segno);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.segno-mappa.armi .forma{fill:var(--pronto)}.segno-mappa.banchi .forma{fill:var(--fatto)}.segno-mappa.nemici .forma{fill:var(--rosso)}.segno-mappa.trovare .forma{fill:var(--mezzo)}
+.segno-mappa.ingressi .forma{fill:var(--piano);stroke:var(--testo);stroke-width:2.4}.segno-mappa.ingressi .disegno{stroke:var(--testo)}
+.segno-mappa.pericoli .forma{fill:var(--giallo);stroke:#15191c}.segno-mappa.pericoli .disegno{stroke:#15191c;stroke-width:2.8}
+.segno-mappa.aprire .forma{fill:var(--testo)}.segno-mappa.citta .forma{fill:var(--testo)}.segno-mappa.citta .disegno{stroke-width:2.6}.segno-mappa.gente .forma{fill:var(--fatto)}.segno-mappa.deriva .forma{fill:var(--m-deriva)}
+.segno-mappa.previsto .forma{fill:var(--piano);stroke:var(--mezzo);stroke-width:2;stroke-dasharray:4 3}.segno-mappa.previsto .disegno{stroke:var(--mezzo)}
+
+.quadro-mappa{grid-area:quadro;position:relative;overflow:hidden;height:max(30rem,min(74vh,54rem));background:var(--fondo);border:1px solid var(--mezzo);touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.quadro-mappa.preso{cursor:grabbing}.quadro-mappa:focus-visible{outline-offset:2px}
+.quadro-mappa>svg{position:absolute;inset:0;width:100%;height:100%}
+.quadro-mappa polygon,.quadro-mappa polyline{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.quadro-mappa polyline{fill:none}
+.m-terra{fill:var(--m-terra)}.m-argine{fill:var(--m-argine)}.m-cemento,.m-marciapiede{fill:var(--m-cemento)}.m-strada{fill:var(--m-strada)}.m-prato{fill:var(--m-prato)}.m-bosco{fill:var(--m-bosco)}.m-acqua{fill:var(--m-acqua)}
+.m-casa{fill:var(--m-casa);stroke:var(--testo);stroke-width:1}
+.m-tetto{fill:var(--m-tetto);stroke:var(--mezzo);stroke-width:1;stroke-dasharray:5 4}
+.m-progetto{fill:none;stroke:var(--mezzo);stroke-width:1.5;stroke-dasharray:6 5}
+.m-passaggio{stroke:var(--mezzo);stroke-width:4;opacity:.55}.m-cavo{stroke:var(--mezzo);stroke-width:1.5;stroke-dasharray:2 7}
+.m-banco{fill:var(--mezzo)}.m-muro{fill:var(--testo);stroke:var(--testo);stroke-width:2}
+.m-tiro{stroke:var(--rosso);stroke-width:2.500}.m-metro{stroke:var(--mezzo);stroke-width:1;stroke-dasharray:2 6;opacity:.75}
+.m-giro{stroke:var(--rosso);stroke-width:2.500;stroke-dasharray:9 6}
+
+.strato{position:absolute;left:0;top:0;width:0;height:0}
+.scritta-mappa{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;font:600 .86rem/1 var(--titoli);color:var(--mezzo);background:color-mix(in srgb,var(--m-terra) 78%,transparent);padding:.12rem .3rem}
+.posto-segno{position:absolute;width:0;height:0;cursor:pointer}
+.posto-segno .segno-mappa,.gruppo-segni{position:absolute;width:var(--lato);height:var(--lato);left:calc(var(--lato)/-2);top:calc(var(--lato)/-2)}
+.posto-segno.scelto{z-index:3}.posto-segno.scelto .segno-mappa{width:44px;height:44px;left:-22px;top:-22px}
+.gruppo-segni{display:grid;place-content:center;padding-bottom:4px;background:var(--piano);border:2px solid var(--testo);color:var(--testo);font:600 1rem/1 var(--titoli);font-variant-numeric:tabular-nums}
+.gruppo-segni i{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex}.gruppo-segni u{flex:1;background:var(--testo)}
+.gruppo-segni u.armi{background:var(--pronto)}.gruppo-segni u.banchi{background:var(--fatto)}.gruppo-segni u.nemici{background:var(--rosso)}.gruppo-segni u.pericoli{background:var(--giallo)}.gruppo-segni u.ingressi{background:var(--riga)}.gruppo-segni u.trovare{background:var(--mezzo)}
+.posto-segno em{position:absolute;top:calc(var(--lato)/2 + 2px);left:0;transform:translateX(-50%);white-space:nowrap;font:600 .86rem/1.1 var(--titoli);color:var(--testo);background:color-mix(in srgb,var(--piano) 84%,transparent);padding:.1rem .3rem}
+.posto-segno em.n-sopra{top:auto;bottom:calc(var(--lato)/2 + 2px)}
+.posto-segno em.n-destra,.posto-segno em.n-sinistra{top:0;transform:translateY(-50%)}.posto-segno em.n-destra{left:calc(var(--lato)/2 + 3px)}.posto-segno em.n-sinistra{left:auto;right:calc(var(--lato)/2 + 3px)}
+.posto-segno.scelto em{top:24px;background:var(--testo);color:var(--pagina)}
+
+.comandi-mappa{position:absolute;right:.5rem;bottom:.5rem;display:flex;gap:.35rem}
+.comandi-mappa button{min-width:44px;height:44px;font:600 1.4rem/1 var(--titoli);color:var(--testo);background:var(--piano);border:1px solid var(--mezzo);border-radius:2px;cursor:pointer}
+.comandi-mappa .tutta{font-size:1rem;padding:0 .7rem}.comandi-mappa button:disabled{color:var(--riga);border-color:var(--riga);cursor:default}
+.metro{position:absolute;left:.8rem;bottom:.7rem;border:2px solid var(--testo);border-top:0;height:.6rem;font:600 .86rem/1 var(--titoli);color:var(--testo);display:flex;align-items:flex-end;justify-content:center;padding-bottom:.5rem;pointer-events:none}
+.metro b{font-weight:600;background:var(--piano);padding:.2rem .35rem}
+
+/* a tutto schermo: la mappa prende tutto, elenco e scheda restano di fianco */
+.mappa-intera{overflow:hidden}
+.piano-mappa.intero{position:fixed;inset:0;z-index:60;margin:0;padding:.6rem;background:var(--pagina);grid-template-rows:auto auto minmax(0,1fr)}
+.intero .quadro-mappa{height:auto;min-height:0}
+.accanto{grid-area:accanto;min-width:0}.accanto:empty{display:none}
+.scheda-punto{position:relative;background:var(--piano);border-top:4px solid var(--testo)}
+.foto-scheda{height:12rem;overflow:hidden}.foto-scheda img{display:block;width:100%;height:100%;object-fit:cover}
+.foto-scheda.mezzi img{object-position:50% 12%}
+.foto-scheda.intera img{width:auto;margin:auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.testo-scheda{padding:.9rem 1.1rem 1rem}.testo-scheda p{margin:0 0 .5rem;line-height:1.5}.testo-scheda p:last-child{margin:0}
+.testo-scheda h2{display:flex;align-items:center;gap:.6rem;font-size:1.4rem;margin:0 0 .4rem;padding-right:2rem}.testo-scheda .nota-punto{color:var(--mezzo);font-family:var(--titoli)}
+.scheda-punto .chiudi{position:absolute;right:0;top:0;width:44px;height:44px;font:600 1.5rem/1 var(--titoli);color:var(--testo);background:var(--piano);border:0;cursor:pointer}
+
+.elenco-punti{grid-area:elenco;min-width:0;height:0;min-height:max(100%,12rem);overflow:auto;padding-right:.4rem;scrollbar-width:thin}
+.di-posto{margin:0 0 .9rem}
+.cerca-punto{display:grid;gap:.2rem;color:var(--mezzo);font-size:.94rem}.cerca-punto input{height:2.6rem;font:1rem/1.3 var(--corpo);padding:.42rem .6rem;border:1px solid var(--mezzo);border-radius:2px;background:var(--piano);color:var(--testo);width:100%}
+.quanti{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 1rem;margin:.5rem 0 0;color:var(--mezzo)}
+.elenco-punti h3{font-size:1.15rem;margin:1.1rem 0 .2rem}
+.elenco-punti ul{list-style:none;margin:0;padding:0}.elenco-punti li{margin:0;border-top:1px solid var(--riga)}
+.elenco-punti a{display:grid;grid-template-columns:1.6rem minmax(0,1fr);gap:.7rem;align-items:center;min-height:2.7rem;padding:.35rem .4rem;color:var(--testo);text-decoration:none;line-height:1.25}
+.elenco-punti a:hover span{text-decoration:underline;text-underline-offset:.2em}.elenco-punti a:focus-visible{outline-offset:-3px}
+.elenco-punti small{display:block;color:var(--mezzo);font-size:.9rem}
+.elenco-punti a[aria-current]{background:var(--piano);box-shadow:inset 4px 0 0 var(--testo);padding-left:.8rem}
+
+/* il mondo: la terra disegnata sotto, i puntini da lontano */
+.rilievo{position:absolute;left:0;top:0;max-width:none;transform-origin:0 0;pointer-events:none}
+.puntino{--c:var(--testo);position:absolute;width:10px;height:10px;margin:-5px;border-radius:50%;background:var(--c);border:3px solid var(--c);box-shadow:0 0 0 1px var(--m-segno)}
+.puntino.previsto{background:var(--m-segno)}.puntino.nemici{--c:var(--rosso)}.puntino.gente{--c:var(--fatto)}.puntino.deriva{--c:var(--m-deriva)}.puntino.pericoli{--c:var(--giallo)}
+.scritta-mappa.grande{font-size:1rem;color:var(--testo);background:none;text-shadow:0 0 3px var(--piano),0 0 3px var(--piano),0 0 6px var(--piano),0 0 6px var(--piano)}
+.indietro{position:absolute;left:.5rem;top:.5rem;display:flex;align-items:center;min-height:44px;padding:0 .9rem;font:600 1rem/1 var(--titoli);color:var(--testo);background:var(--piano);border:1px solid var(--mezzo);border-radius:2px;text-decoration:none}.indietro:hover{border-color:var(--testo);text-decoration:underline}
+.testo-scheda .entra{display:inline-flex;align-items:center;min-height:44px;padding:0 1.4rem;font:600 1.1rem/1 var(--titoli);color:var(--pagina);background:var(--testo);border-radius:2px;text-decoration:none}.testo-scheda .entra:hover{text-decoration:underline}
+
+/* prima pagina */
+.invito-mappa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);margin-top:2rem;background:var(--piano);border-top:4px solid var(--testo);color:var(--testo);text-decoration:none}
+.invito-mappa .scritta{display:grid;align-content:center;gap:.5rem;padding:1.4rem 1.6rem;line-height:1.45}
+.invito-mappa strong{font:700 clamp(1.7rem,1.3rem + 1.4vw,2.5rem)/1.1 var(--titoli);font-stretch:82%}
+.invito-mappa:hover strong{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.15em}
+.quadro-mappa-piccolo{display:block;width:100%;height:auto;background:var(--fondo)}.quadro-mappa-piccolo .segno-mappa{width:760px;height:760px}
+.quadro-mappa-piccolo polygon,.quadro-mappa-piccolo polyline{vector-effect:non-scaling-stroke}.quadro-mappa-piccolo polyline{fill:none}
+@media(max-width:46rem){.invito-mappa{grid-template-columns:minmax(0,1fr)}.invito-mappa .scritta{padding:1rem 1.1rem}}
+
+@media(max-width:62rem){
+  .mappa-pagina .inizio{margin-bottom:.5rem}.mappa-pagina .inizio .frase{margin:.2rem 0 .3rem;font-size:1rem}
+  .posti{gap:0 1.1rem;margin-bottom:.6rem}.posti a{font-size:1.1rem}
+  .piano-mappa{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-template-areas:"tipi" "quadro" "elenco";gap:.6rem}
+  .tipi{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-1rem;padding:2px 1rem 2px 2px}
+  .accanto{grid-area:quadro;align-self:end;position:relative;height:0;z-index:4}
+  .scheda-punto{position:absolute;left:1px;right:1px;bottom:1px;max-height:21rem;overflow:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+  .foto-scheda{height:8.5rem}.testo-scheda{padding:.6rem .8rem .7rem}.testo-scheda h2{font-size:1.25rem}
+  .ritto .comandi-mappa{flex-direction:column;align-items:flex-end}.ritto .comandi-mappa .tutta{order:-1}
+  .coperto .comandi-mappa{flex-direction:row;bottom:auto;top:.5rem}
+  .puntino{width:8px;height:8px;margin:-4px;border-width:2.5px}
+  .elenco-punti{height:auto;min-height:0;overflow:visible;padding:0;margin-top:.6rem}
+}
+@media(max-width:62rem){.piano-mappa.intero{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tipi" "quadro"}.intero .elenco-punti{display:none}.intero .tipi{margin-right:0}}
