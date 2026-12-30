@@ -206,7 +206,7 @@ onBeforeUnmount(() => { intero.value = false; document.documentElement.classList
         <div class="comandi-mappa">
           <button type="button" aria-label="Ingrandisci" :disabled="scala >= massima * .99" @click="passoZoom(1.7)">+</button>
           <button type="button" aria-label="Rimpicciolisci" :disabled="tutta" @click="passoZoom(1 / 1.7)">−</button>
-          <button type="button" class="tutta" :aria-pressed="intero" @click="intero = !intero">{{ intero ? 'Esci' : 'Schermo intero' }}</button>
+          <button type="button" class="tutta" :aria-label="intero ? 'Esci dallo schermo intero' : 'Schermo intero'" @click="intero = !intero"><template v-if="intero">Esci</template><template v-else><span>Schermo intero</span><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5" fill="none" stroke="currentColor" stroke-width="2.4" /></svg></template></button>
           <button type="button" class="tutta" :disabled="tutta" @click="intera">Tutta</button>
         </div>
         <span class="metro" aria-hidden="true" :style="{ width: lungo * scala + 'px' }"><b>{{ metri(lungo) }}</b></span>

@@ -111,4 +111,7 @@
   .puntino{width:8px;height:8px;margin:-4px;border-width:2.5px}
   .elenco-punti{height:auto;min-height:0;overflow:visible;padding:0;margin-top:.6rem}
 }
-@media(max-width:62rem){.piano-mappa.intero{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tipi" "quadro"}.intero .elenco-punti{display:none}.intero .tipi{margin-right:0}}
+.comandi-mappa .tutta svg{display:none}
+@media(min-width:62.01rem){.comandi-mappa{bottom:auto;top:.5rem}}
+@media(max-width:62rem){.comandi-mappa .tutta svg{display:block}.comandi-mappa .tutta span{display:none}.coperto .metro{display:none}.intero .comandi-mappa{bottom:3.8rem}.coperto.quadro-mappa .comandi-mappa{bottom:auto}
+  .piano-mappa.intero{grid-template-rows:auto minmax(0,1fr);grid-template-areas:"tipi" "quadro"}.intero .elenco-punti{display:none}.intero .tipi{margin-right:0}}
