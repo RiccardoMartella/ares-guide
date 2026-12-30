@@ -25,7 +25,7 @@ import Segno from './Segno.vue'
     </div>
   </section>
   <section class="parte">
-    <h2>Armature e macchine, alla stessa scala</h2>
+    <h2>Armature e robot, alla stessa scala</h2>
     <Schiera><Scena :b="inizio.scena" /></Schiera>
     <p class="legenda">{{ inizio.legenda }}</p>
   </section>

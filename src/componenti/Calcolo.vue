@@ -20,7 +20,7 @@ const conto = computed(() => {
       <label>Distanza in metri<input v-model="f.distanza" name="distanza" type="number" min="0" max="3000"></label>
       <label>Muro in mezzo<select v-model="f.muro" name="muro"><option v-for="v in b.sel.muro" :key="v[0]" :value="v[0]">{{ v[1] }}</option></select></label>
       <label>Spessore in cm<input v-model="f.spessore" name="spessore" type="number" min="0" step="any" :disabled="!f.muro"></label>
-      <label>Macchina<select v-model="f.macchina" name="macchina"><option v-for="v in b.sel.macchina" :key="v[0]" :value="v[0]">{{ v[1] }}</option></select></label>
+      <label>Robot<select v-model="f.macchina" name="macchina"><option v-for="v in b.sel.macchina" :key="v[0]" :value="v[0]">{{ v[1] }}</option></select></label>
       <p class="consiglio" id="arriva" role="status">
         Parte con <b>{{ n(conto.parte) }} J</b><template v-if="conto.c.n > 1"> per ogni proiettile, e sono {{ conto.c.n }}</template>.
         <template v-if="conto.arriva"> A {{ n(conto.d) }} m ne arrivano <b>{{ n(conto.arriva) }} J</b>.</template><template v-else> <b>A questa distanza non arriva:</b> vale fino a {{ n(conto.c.max) }} m.</template>
