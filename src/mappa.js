@@ -23,7 +23,7 @@ function parola(punti, tipi) {
 // Restituisce anche le scritte del terreno che restano leggibili.
 // Dove i punti sono tanti (lontano), da lontano restano i segni dei posti piu' importanti; gli altri sono un puntino.
 export function riunisci(punti, scala, v, scelto, tipi, largo, scritte, soglia) {
-  const fatti = [], puntini = [], pochi = !(soglia && scala < soglia && punti.length > 24)
+  const fatti = [], puntini = [], pochi = !(soglia && scala < soglia && punti.length > (largo < 500 ? 24 : 60))
   for (const p of [...punti].sort((a, b) => (b.id === scelto) - (a.id === scelto) || (a.primo || 9) - (b.primo || 9))) {
     const [bx, by] = v.di(p.x, p.y), x = bx * scala, y = by * scala
     if (!pochi && !p.primo && p.id !== scelto) { puntini.push({ x, y, punti: [p] }); continue }

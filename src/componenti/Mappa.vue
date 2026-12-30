@@ -16,17 +16,25 @@ const posto = shallowRef(null), guasto = ref(false), segreti = ref(false), cerca
 // ---------------------------------------------------------------- che cosa si vede
 const aperti = computed(() => posto.value ? posto.value.punti.filter(q => segreti.value || !q.segreto) : [])
 const nascosti = computed(() => posto.value ? posto.value.punti.filter(q => q.segreto).length : 0)
-const conta = computed(() => Object.fromEntries(p.b.tipi.map(t => [t.id, aperti.value.filter(q => q.c === t.id).length])))
+// "Nemici" e' ogni posto ostile, di qualunque tipo; sotto si sceglie la fazione.
+const OSTILI = ['macchine', 'deriva', 'predoni'], fazioni = ref([])
+const ostile = q => OSTILI.includes(q.chi), chiE = Object.fromEntries(p.b.fazioni.map(f => [f.id, f.nome]))
+const eDi = (q, t) => t === 'nemici' ? ostile(q) && (!fazioni.value.length || fazioni.value.includes(q.chi)) : q.c === t
+const chip = computed(() => p.b.tipi.filter(t => !['deriva', 'predoni'].includes(t.id) && conta.value[t.id]))
+const conta = computed(() => Object.fromEntries(p.b.tipi.map(t => [t.id, aperti.value.filter(q => t.id === 'nemici' ? ostile(q) : q.c === t.id).length])))
+const contaChi = computed(() => Object.fromEntries(p.b.fazioni.map(f => [f.id, aperti.value.filter(q => q.chi === f.id).length])))
+const mondo = computed(() => !!posto.value?.sfondo)
+const cambiaFazione = f => { fazioni.value = fazioni.value.includes(f) ? fazioni.value.filter(x => x !== f) : [...fazioni.value, f] }
 const visibili = computed(() => {
   const parole = piatto(cerca.value.trim()).split(/\s+/).filter(Boolean)
-  return aperti.value.filter(q => (!scelti.value.length || scelti.value.includes(q.c)) && (!parole.length || parole.every(w => piatto(q.nome + ' ' + (q.nota || '') + ' ' + q.frasi.join(' ')).includes(w))))
+  return aperti.value.filter(q => (!scelti.value.length || scelti.value.some(t => eDi(q, t))) && (!parole.length || parole.every(w => piatto(q.nome + ' ' + (chiE[q.chi] || '') + ' ' + (q.nota || '') + ' ' + q.frasi.join(' ')).includes(w))))
 })
 const gruppi = computed(() => p.b.tipi.map(t => ({ ...t, punti: visibili.value.filter(q => q.c === t.id) })).filter(g => g.punti.length))
 const punto = computed(() => posto.value?.punti.find(q => q.id === parti.value[2]))
 const chiuso = computed(() => !!punto.value?.segreto && !segreti.value)
 const sulla = computed(() => punto.value && !chiuso.value && !visibili.value.includes(punto.value) ? [...visibili.value, punto.value] : visibili.value)
 const daDove = computed(() => luogo.value === 'quartiere' || luogo.value === 'poligono' ? luogo.value : undefined)
-const cambia = t => { scelti.value = scelti.value.includes(t) ? scelti.value.filter(x => x !== t) : [...scelti.value, t] }
+const cambia = t => { if (t === 'nemici') fazioni.value = []; scelti.value = scelti.value.includes(t) ? scelti.value.filter(x => x !== t) : [...scelti.value, t] }
 
 // ---------------------------------------------------------------- dove si guarda: scala in punti per metro, spostamento in punti
 const quadro = ref(null), scheda = ref(null), largo = ref(0), alto = ref(0), scala = ref(1), intero = ref(false), sx = ref(0), sy = ref(0), preso = ref(false)
@@ -145,7 +153,7 @@ function tasti(e) {
 let mio = 0
 watch(luogo, async l => {
   const n = ++mio
-  guasto.value = false; vicino.value = false; segreti.value = false; cerca.value = ''; scelti.value = []
+  guasto.value = false; vicino.value = false; segreti.value = false; cerca.value = ''; scelti.value = []; fazioni.value = []
   try { const d = (await mappe[l]()).default; if (n !== mio) return; posto.value = d } catch { guasto.value = true; return }
   await nextTick(); misura(true)
   document.title = 'Mappa, ' + posto.value.nome + ' – ARES'
@@ -182,8 +190,16 @@ onBeforeUnmount(() => { intero.value = false; document.documentElement.classList
 
     <p v-if="guasto">Questa mappa non si è caricata. Controlla la connessione e ricarica.</p>
     <div class="piano-mappa" :class="{ intero }" @keydown.esc="intero = punto ? intero : false">
+      <div class="scelte-mappa">
       <div class="tipi" role="group" aria-label="Che cosa mostrare">
-        <button v-for="t in b.tipi.filter(t => conta[t.id])" :key="t.id" type="button" :aria-pressed="scelti.includes(t.id)" @click="cambia(t.id)"><SegnoMappa :tipo="t.id" /><span>{{ t.nome }}</span><b>{{ conta[t.id] }}</b></button>
+        <button v-for="t in chip" :key="t.id" type="button" :aria-pressed="scelti.includes(t.id)" @click="cambia(t.id)"><SegnoMappa :tipo="t.id" /><span>{{ t.nome }}</span><b>{{ conta[t.id] }}</b></button>
+      </div>
+      <template v-if="mondo && scelti.includes('nemici')">
+        <div class="tipi di-chi" role="group" aria-label="Quali nemici">
+          <button v-for="f in b.fazioni.filter(f => OSTILI.includes(f.id))" :key="f.id" type="button" :aria-pressed="fazioni.includes(f.id)" @click="cambiaFazione(f.id)"><SegnoMappa :tipo="f.id === 'macchine' ? 'nemici' : f.id" /><span>{{ f.nome }}</span><b>{{ contaChi[f.id] }}</b></button>
+        </div>
+        <p class="fisso">{{ b.fisso }}</p>
+      </template>
       </div>
 
       <div ref="quadro" class="quadro-mappa" :class="{ preso, coperto: punto, ritto: v?.ritto }" :style="{ height: altezza }" tabindex="0" role="group" :aria-label="'Mappa: ' + (posto?.nome || '') + '. Frecce per spostarti, più e meno per ingrandire, zero per vederla tutta. Gli stessi punti sono nell’elenco.'"
@@ -194,10 +210,10 @@ onBeforeUnmount(() => { intero.value = false; document.documentElement.classList
           <g v-if="punto?.giro && !chiuso" :transform="v.matrice"><polyline class="m-giro" :points="[...punto.giro, ...(punto.giro.length > 2 ? [punto.giro[0]] : [])].map(q => q.join(',')).join(' ')" /></g>
         </g></svg>
         <div v-if="v" class="strato" aria-hidden="true" :style="{ transform: `translate(${sx}px,${sy}px)` }">
-          <i v-for="s in foglio.puntini" :key="s.punti[0].id" class="puntino" :class="[s.punti[0].c, { previsto: s.punti[0].previsto }]" :style="{ left: s.x + 'px', top: s.y + 'px' }"></i>
+          <i v-for="s in foglio.puntini" :key="s.punti[0].id" class="puntino" :class="[s.punti[0].c, s.punti[0].chi, { previsto: s.punti[0].previsto }]" :style="{ left: s.x + 'px', top: s.y + 'px' }"></i>
           <span v-for="s in foglio.scritte" :key="s.nome + s.x" class="scritta-mappa" :class="{ grande: s.grande }" :style="{ left: s.x + 'px', top: s.y + 'px' }">{{ s.nome }}</span>
           <span v-for="g in foglio.segni" :key="g.punti[0].id" class="posto-segno" :class="{ scelto: g.solo }" :style="{ left: g.x + 'px', top: g.y + 'px', '--lato': LATO + 'px' }">
-            <SegnoMappa v-if="g.capo || g.punti.length === 1" :tipo="g.punti[0].c" :previsto="g.punti[0].previsto" />
+            <SegnoMappa v-if="g.capo || g.punti.length === 1" :tipo="g.punti[0].c" :chi="g.punti[0].chi" :previsto="g.punti[0].previsto" />
             <span v-else class="gruppo-segni">{{ g.punti.length }}<i><u v-for="t in b.tipi.filter(t => g.punti.some(q => q.c === t.id))" :key="t.id" :class="t.id"></u></i></span>
             <em v-if="g.nome" :class="'n-' + g.lato">{{ g.nome }}</em>
           </span>
@@ -218,14 +234,21 @@ onBeforeUnmount(() => { intero.value = false; document.documentElement.classList
           <div v-if="punto.foto" class="foto-scheda" :class="[punto.c, { intera: punto.fondo }]" :style="{ background: punto.fondo }"><Immagine :b="punto.foto" /></div>
           <button class="chiudi" type="button" aria-label="Chiudi la scheda" @click="chiudi">×</button>
           <div class="testo-scheda">
-            <h2><SegnoMappa :tipo="punto.c" :previsto="punto.previsto" />{{ punto.nome }}</h2>
+            <h2><SegnoMappa :tipo="punto.c" :chi="punto.chi" :previsto="punto.previsto" />{{ punto.nome }}</h2>
             <p v-if="punto.previsto || punto.nota" class="nota-punto"><template v-if="punto.previsto">In progetto: non è nel gioco. </template>{{ punto.nota }}</p>
+            <p v-if="punto.chi" class="nota-punto">{{ mondo ? 'In mano a' : 'Fazione' }}: {{ chiE[punto.chi].toLowerCase() }}</p>
             <p v-for="f in punto.frasi" :key="f">{{ f }}</p>
+            <p v-if="mondo && punto.chi === 'macchine'">{{ b.cielo }}</p>
             <p v-if="punto.entra"><RouterLink class="entra" :to="indirizzo(punto.entra)">Entra</RouterLink></p>
             <p v-if="punto.to"><RouterLink :to="{ path: '/' + punto.to.split('#')[0], hash: punto.to.includes('#') ? '#' + punto.to.split('#')[1] : '' }">{{ punto.leggi }}</RouterLink></p>
           </div>
         </article>
       </div>
+
+      <section v-if="mondo" class="fazioni" aria-labelledby="chi-tiene">
+        <h2 id="chi-tiene">Chi tiene i posti</h2>
+        <dl><div v-for="f in b.fazioni" :key="f.id"><dt><SegnoMappa :tipo="{ macchine: 'nemici', persone: 'gente' }[f.id] || f.id" />{{ f.nome }}<b>{{ contaChi[f.id] }}</b></dt><dd>{{ f.testo }}</dd></div></dl>
+      </section>
 
       <section v-if="posto" class="elenco-punti" aria-label="Tutti i punti">
         <p v-if="!punto" class="di-posto">{{ posto.frase }}</p>
@@ -234,7 +257,7 @@ onBeforeUnmount(() => { intero.value = false; document.documentElement.classList
         <p v-if="!visibili.length">Nessun punto con queste parole. Cancella la ricerca o togli un filtro.</p>
         <template v-for="g in gruppi" :key="g.id">
           <h3>{{ g.nome }}</h3>
-          <ul><li v-for="q in g.punti" :key="q.id"><RouterLink :to="indirizzo(luogo, q.id)" replace :aria-current="q.id === punto?.id ? 'true' : undefined"><SegnoMappa :tipo="q.c" :previsto="q.previsto" /><span>{{ q.nome }}<small v-if="q.previsto || q.nota">{{ q.previsto ? 'In progetto' : q.nota }}</small></span></RouterLink></li></ul>
+          <ul><li v-for="q in g.punti" :key="q.id"><RouterLink :to="indirizzo(luogo, q.id)" replace :aria-current="q.id === punto?.id ? 'true' : undefined"><SegnoMappa :tipo="q.c" :chi="q.chi" :previsto="q.previsto" /><span>{{ q.nome }}<small v-if="q.previsto || q.nota">{{ q.previsto ? 'In progetto' : q.nota }}</small></span></RouterLink></li></ul>
         </template>
       </section>
     </div>
