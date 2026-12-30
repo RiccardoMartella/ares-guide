@@ -41,6 +41,8 @@
 .m-passaggio{stroke:var(--mezzo);stroke-width:4;opacity:.55}.m-cavo{stroke:var(--mezzo);stroke-width:1.5;stroke-dasharray:2 7}
 .m-banco{fill:var(--mezzo)}.m-muro{fill:var(--testo);stroke:var(--testo);stroke-width:2}
 .m-tiro{stroke:var(--rosso);stroke-width:2.500}.m-metro{stroke:var(--mezzo);stroke-width:1;stroke-dasharray:2 6;opacity:.75}
+.m-roccia{fill:var(--m-argine)}.m-parete{fill:var(--m-cemento);stroke:var(--testo);stroke-width:5}.m-passerella{fill:var(--m-tetto);stroke:var(--mezzo);stroke-width:1;stroke-dasharray:4 4}
+.m-rotaia{fill:var(--m-strada)}.m-capsula{fill:var(--m-casa);stroke:var(--testo);stroke-width:1}.m-disco{fill:none;stroke:var(--testo);stroke-width:1.5}.m-botola{fill:var(--m-strada);stroke:var(--testo);stroke-width:1.5}.m-spicchio{stroke:var(--testo);stroke-width:1}.m-pedana{fill:var(--m-strada);stroke:var(--mezzo);stroke-width:1}
 .m-giro{stroke:var(--rosso);stroke-width:2.500;stroke-dasharray:9 6}
 
 .strato{position:absolute;left:0;top:0;width:0;height:0}

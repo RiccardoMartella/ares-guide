@@ -84,3 +84,6 @@ main:focus{outline:none}
 .oggi{display:inline-flex;align-items:center;gap:.4rem}.oggi::before{content:"";flex:none;width:.72rem;height:.72rem;border:2px solid var(--mezzo)}
 .oggi.poligono::before{background:var(--fatto);border-color:var(--fatto);border-radius:50%}.oggi.arriva::before{border-color:var(--fatto);border-radius:50%}.oggi.progetto::before{border-style:dashed}
 @media(max-width:40rem){.riga .lato{text-align:left}}
+
+.armi .riga summary p{-webkit-line-clamp:none;line-clamp:none}
+.tutta-larga{margin:1rem 0 1.5rem}.tutta-larga img{display:block;width:100%;height:auto}

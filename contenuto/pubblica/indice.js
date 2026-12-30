@@ -72,5 +72,6 @@ export const spostate = {"index": "", "mondo": "personaggio", "mondo#clear": "me
 export const mappe = {
   "mondo": () => import("./mappe/mondo.json"),
   "quartiere": () => import("./mappe/quartiere.json"),
-  "poligono": () => import("./mappe/poligono.json")
+  "poligono": () => import("./mappe/poligono.json"),
+  "bunker": () => import("./mappe/bunker.json")
 }

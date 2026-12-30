@@ -33,7 +33,7 @@ const gruppi = computed(() => p.b.tipi.map(t => ({ ...t, punti: visibili.value.f
 const punto = computed(() => posto.value?.punti.find(q => q.id === parti.value[2]))
 const chiuso = computed(() => !!punto.value?.segreto && !segreti.value)
 const sulla = computed(() => punto.value && !chiuso.value && !visibili.value.includes(punto.value) ? [...visibili.value, punto.value] : visibili.value)
-const daDove = computed(() => luogo.value === 'quartiere' || luogo.value === 'poligono' ? luogo.value : undefined)
+const daDove = computed(() => luogo.value !== 'mondo' ? luogo.value : undefined)
 const cambia = t => { if (t === 'nemici') fazioni.value = []; scelti.value = scelti.value.includes(t) ? scelti.value.filter(x => x !== t) : [...scelti.value, t] }
 
 // ---------------------------------------------------------------- dove si guarda: scala in punti per metro, spostamento in punti
