@@ -52,6 +52,7 @@
 .gruppo-segni i{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex}.gruppo-segni u{flex:1;background:var(--testo)}
 .gruppo-segni u.armi{background:var(--pronto)}.gruppo-segni u.banchi{background:var(--fatto)}.gruppo-segni u.nemici{background:var(--rosso)}.gruppo-segni u.pericoli{background:var(--giallo)}.gruppo-segni u.ingressi{background:var(--riga)}.gruppo-segni u.deriva{background:var(--m-deriva)}.gruppo-segni u.predoni{background:var(--m-predoni)}.gruppo-segni u.gente{background:var(--fatto)}.gruppo-segni u.trovare{background:var(--mezzo)}
 .posto-segno em{position:absolute;top:calc(var(--lato)/2 + 2px);left:0;transform:translateX(-50%);white-space:nowrap;font:600 .86rem/1.1 var(--titoli);color:var(--testo);background:color-mix(in srgb,var(--piano) 84%,transparent);padding:.1rem .3rem}
+.posto-segno em small{display:block;font:500 .74rem/1.1 var(--titoli);text-align:center}
 .posto-segno em.n-sopra{top:auto;bottom:calc(var(--lato)/2 + 2px)}
 .posto-segno em.n-destra,.posto-segno em.n-sinistra{top:0;transform:translateY(-50%)}.posto-segno em.n-destra{left:calc(var(--lato)/2 + 3px)}.posto-segno em.n-sinistra{left:auto;right:calc(var(--lato)/2 + 3px)}
 .posto-segno.scelto em{top:24px;background:var(--testo);color:var(--pagina)}

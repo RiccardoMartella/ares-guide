@@ -79,3 +79,8 @@ main:focus{outline:none}
 /* foto delle armi: due per riga appena c'e' posto */
 @media(min-width:1100px) and (max-width:1899px){.foto.armi{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .foto.intere{margin-block:0 1.4rem}.foto.intere+.foto.intere{margin-top:1.4rem}
+
+/* armi: che cosa c'e' nel gioco. Un segno con la sua forma e la parola, mai solo il colore */
+.oggi{display:inline-flex;align-items:center;gap:.4rem}.oggi::before{content:"";flex:none;width:.72rem;height:.72rem;border:2px solid var(--mezzo)}
+.oggi.poligono::before{background:var(--fatto);border-color:var(--fatto);border-radius:50%}.oggi.arriva::before{border-color:var(--fatto);border-radius:50%}.oggi.progetto::before{border-style:dashed}
+@media(max-width:40rem){.riga .lato{text-align:left}}

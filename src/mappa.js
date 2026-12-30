@@ -43,13 +43,18 @@ export function riunisci(punti, scala, v, scelto, tipi, largo, scritte, soglia) 
     const nome = g.capo ? g.capo + (g.punti.length > 1 && !visita.length ? ' +' + (g.punti.length - 1) : '') : g.punti.length > 1 ? parola(g.punti, tipi) : g.punti[0].nome
     if (visita.length && g.capo && g.punti[0].primo > 1 && !g.solo && visita.some(q => Math.hypot(q.x - g.x, q.y - g.y) < 84)) continue
     if (!nome || lontano && !g.solo && g.punti.length === 1 && g.punti[0].c === 'trovare') continue
-    const w = nome.length * 7.4 + 9, h = 20
+    const sotto = g.capo || g.punti.length === 1 ? g.punti[0].sotto : ''
+    // con la seconda riga, e se non ci sta senza
+    for (const due of sotto ? [sotto, ''] : ['']) {
+    if (g.nome) break
+    const w = Math.max(nome.length * 7.4, due.length * 6.4) + 9, h = due ? 35 : 20
     const dove = { sotto: [g.x - w / 2, g.y + m + 1], destra: [g.x + m + 2, g.y - h / 2], sinistra: [g.x - m - 2 - w, g.y - h / 2], sopra: [g.x - w / 2, g.y - m - h - 1] }
     for (const k of g.solo ? ['sotto'] : Object.keys(dove)) {
       const [x, y] = dove[k], r = [x, y, x + w, y + h]
       if (!g.solo && tocca(r)) continue
-      g.nome = nome; g.lato = k; presi.push(r)
+      g.nome = nome; g.sotto = due; g.lato = k; presi.push(r)
       break
+    }
     }
   }
   const libere = scritte.filter(s => !(visita.length && s.fino) && scala >= (s.da || 0) && !(scala >= s.fino)).map(s => { const [x, y] = v.di(s.x, s.y); return { nome: s.nome, grande: s.grande, x: x * scala, y: y * scala, w: s.nome.length * (s.grande ? 8.6 : 7.2) + 8 } })
